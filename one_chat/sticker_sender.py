@@ -1,4 +1,4 @@
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
 import requests
 
@@ -13,7 +13,7 @@ class StickerSender(BaseClient):
     def __init__(
         self,
         authorization_token: str,
-        session: Optional[requests.Session] = None,
+        session: requests.Session | None = None,
     ) -> None:
         """Initialize with Bearer token (with/without prefix)."""
         super().__init__(authorization_token, self.ENDPOINT, session=session)
@@ -23,8 +23,8 @@ class StickerSender(BaseClient):
         self,
         to: str,
         bot_id: str,
-        sticker_id: Optional[str],
-        custom_notification: Optional[str] = None,
+        sticker_id: str | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Send a sticker by `sticker_id` to the recipient `to`."""
         payload: Dict[str, Any] = {

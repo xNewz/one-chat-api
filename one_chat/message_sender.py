@@ -1,6 +1,6 @@
 import os
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import requests
 
@@ -18,7 +18,7 @@ class MessageSender(BaseClient):
     def __init__(
         self,
         authorization_token: str,
-        session: Optional[requests.Session] = None,
+        session: requests.Session | None = None,
     ) -> None:
         """Create a MessageSender with the given token.
 
@@ -30,8 +30,8 @@ class MessageSender(BaseClient):
         self,
         to: str,
         bot_id: str,
-        message: Optional[str],
-        custom_notification: Optional[str] = None,
+        message: str | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Send a text message.
 
@@ -58,8 +58,8 @@ class MessageSender(BaseClient):
         self,
         to: str,
         bot_id: str,
-        template: Optional[List[Dict[str, Any]]],
-        custom_notification: Optional[str] = None,
+        template: List[Dict[str, Any]] | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Send a template message with elements payload.
 
@@ -80,8 +80,8 @@ class MessageSender(BaseClient):
         self,
         to: str,
         bot_id: str,
-        file_path: Optional[str],
-        custom_notification: Optional[str] = None,
+        file_path: str | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Upload and send a file.
 
@@ -110,8 +110,8 @@ class MessageSender(BaseClient):
         self,
         to: str,
         bot_id: str,
-        url: Optional[str],
-        custom_notification: Optional[str] = None,
+        url: str | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Send a webview message containing a URL.
 

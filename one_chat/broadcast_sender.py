@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import requests
 
@@ -13,7 +13,7 @@ class BroadcastSender(BaseClient):
     def __init__(
         self,
         authorization_token: str,
-        session: Optional[requests.Session] = None,
+        session: requests.Session | None = None,
     ) -> None:
         """Initialize with Bearer token (with/without prefix)."""
         super().__init__(authorization_token, self.ENDPOINT, session=session)
@@ -22,7 +22,7 @@ class BroadcastSender(BaseClient):
         self,
         bot_id: str,
         to: List[str],
-        message: Optional[str],
+        message: str | None,
     ) -> Dict[str, Any]:
         """Broadcast a message to up to 100 user IDs in `to`.
 

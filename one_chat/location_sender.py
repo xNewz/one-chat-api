@@ -1,4 +1,4 @@
-from typing import Any, Dict, Optional, Union
+from typing import Any, Dict
 
 import requests
 
@@ -13,7 +13,7 @@ class LocationSender(BaseClient):
     def __init__(
         self,
         authorization_token: str,
-        session: Optional[requests.Session] = None,
+        session: requests.Session | None = None,
     ) -> None:
         """Initialize with Bearer token (with/without prefix)."""
         super().__init__(authorization_token, self.ENDPOINT, session=session)
@@ -23,10 +23,10 @@ class LocationSender(BaseClient):
         self,
         to: str,
         bot_id: str,
-        latitude: Optional[Union[str, float]],
-        longitude: Optional[Union[str, float]],
-        address: Optional[str],
-        custom_notification: Optional[str] = None,
+        latitude: str | float | None,
+        longitude: str | float | None,
+        address: str | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Send a location with latitude/longitude and optional address."""
         payload: Dict[str, Any] = {

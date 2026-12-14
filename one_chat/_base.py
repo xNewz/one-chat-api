@@ -1,4 +1,4 @@
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
 import requests
 
@@ -12,7 +12,7 @@ class BaseClient:
         self,
         authorization_token: str,
         base_url: str,
-        session: Optional[requests.Session] = None,
+        session: requests.Session | None = None,
     ) -> None:
         """Initialize with Bearer token (with or without leading 'Bearer ') and endpoint URL."""
         if authorization_token.startswith("Bearer "):
@@ -28,7 +28,7 @@ class BaseClient:
     def _post_json(
         self,
         payload: Dict[str, Any],
-        url: Optional[str] = None,
+        url: str | None = None,
         force_fail_status: bool = False,
     ) -> Dict[str, Any]:
         """Send a JSON POST request and return parsed JSON or a normalized error dict."""
@@ -49,7 +49,7 @@ class BaseClient:
         self,
         data: Dict[str, Any],
         files: Dict[str, Any],
-        url: Optional[str] = None,
+        url: str | None = None,
     ) -> Dict[str, Any]:
         """Send a multipart/form-data POST request and return parsed JSON or a normalized error."""
         headers = {k: v for k, v in self.headers.items() if k.lower() != "content-type"}

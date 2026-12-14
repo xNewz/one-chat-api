@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import requests
 
@@ -13,7 +13,7 @@ class FriendAndGroupManager(BaseClient):
     def __init__(
         self,
         authorization_token: str,
-        session: Optional[requests.Session] = None,
+        session: requests.Session | None = None,
     ) -> None:
         """Initialize with Bearer token (with/without prefix)."""
         super().__init__(authorization_token, self.ENDPOINT, session=session)

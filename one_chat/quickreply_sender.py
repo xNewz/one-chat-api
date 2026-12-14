@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import requests
 
@@ -13,7 +13,7 @@ class QuickReplySender(BaseClient):
     def __init__(
         self,
         authorization_token: str,
-        session: Optional[requests.Session] = None,
+        session: requests.Session | None = None,
     ) -> None:
         """Initialize with Bearer token (with/without prefix)."""
         super().__init__(authorization_token, self.ENDPOINT, session=session)
@@ -22,9 +22,9 @@ class QuickReplySender(BaseClient):
         self,
         to: str,
         bot_id: str,
-        message: Optional[str],
-        quick_reply: Optional[List[Dict[str, Any]]],
-        custom_notification: Optional[str] = None,
+        message: str | None,
+        quick_reply: List[Dict[str, Any]] | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Send a message with a set of quick-reply buttons."""
         payload: Dict[str, Any] = {

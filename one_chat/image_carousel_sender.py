@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import requests
 
@@ -13,7 +13,7 @@ class ImageCarouselSender(BaseClient):
     def __init__(
         self,
         authorization_token: str,
-        session: Optional[requests.Session] = None,
+        session: requests.Session | None = None,
     ) -> None:
         """Initialize with Bearer token (with/without prefix)."""
         super().__init__(authorization_token, self.ENDPOINT, session=session)
@@ -22,8 +22,8 @@ class ImageCarouselSender(BaseClient):
         self,
         to: str,
         bot_id: str,
-        elements: Optional[List[Dict[str, Any]]],
-        custom_notification: Optional[str] = None,
+        elements: List[Dict[str, Any]] | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Send an image carousel defined by `elements` to the recipient."""
         payload: Dict[str, Any] = {"to": to, "bot_id": bot_id, "elements": elements}

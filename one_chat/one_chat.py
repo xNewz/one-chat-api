@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List
 
 import requests
 
@@ -22,7 +22,7 @@ class OneChat:
     def __init__(
         self,
         authorization_token: str,
-        session: Optional[requests.Session] = None,
+        session: requests.Session | None = None,
     ) -> None:
         """Initialize a OneChat client.
 
@@ -44,8 +44,8 @@ class OneChat:
         self,
         to: str,
         bot_id: str,
-        message: Optional[str],
-        custom_notification: Optional[str] = None,
+        message: str | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Send a plain text message to a user.
 
@@ -61,8 +61,8 @@ class OneChat:
         self,
         to: str,
         bot_id: str,
-        template: Optional[List[Dict[str, Any]]],
-        custom_notification: Optional[str] = None,
+        template: List[Dict[str, Any]] | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Send a template message (elements payload).
 
@@ -74,8 +74,8 @@ class OneChat:
         self,
         to: str,
         bot_id: str,
-        file_path: Optional[str],
-        custom_notification: Optional[str] = None,
+        file_path: str | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Upload and send a file to a user.
 
@@ -87,8 +87,8 @@ class OneChat:
         self,
         to: str,
         bot_id: str,
-        url: Optional[str],
-        custom_notification: Optional[str] = None,
+        url: str | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Send a webview (URL) message after basic protocol validation."""
         return self.message_sender.send_webview(to, bot_id, url, custom_notification)
@@ -97,7 +97,7 @@ class OneChat:
         self,
         bot_id: str,
         to: List[str],
-        message: Optional[str],
+        message: str | None,
     ) -> Dict[str, Any]:
         """Broadcast a message to up to 100 recipients.
 
@@ -109,10 +109,10 @@ class OneChat:
         self,
         to: str,
         bot_id: str,
-        latitude: Optional[Union[str, float]],
-        longitude: Optional[Union[str, float]],
-        address: Optional[str],
-        custom_notification: Optional[str] = None,
+        latitude: str | float | None,
+        longitude: str | float | None,
+        address: str | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Send a location payload with coordinates and address."""
         return self.location_sender.send_location(
@@ -123,8 +123,8 @@ class OneChat:
         self,
         to: str,
         bot_id: str,
-        sticker_id: Optional[str],
-        custom_notification: Optional[str] = None,
+        sticker_id: str | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Send a sticker by sticker ID."""
         return self.sticker_sender.send_sticker(to, bot_id, sticker_id, custom_notification)
@@ -133,9 +133,9 @@ class OneChat:
         self,
         to: str,
         bot_id: str,
-        message: Optional[str],
-        quick_reply: Optional[List[Dict[str, Any]]],
-        custom_notification: Optional[str] = None,
+        message: str | None,
+        quick_reply: List[Dict[str, Any]] | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Send a message with quick reply buttons."""
         return self.quick_reply_sender.send_quickreply(
@@ -146,8 +146,8 @@ class OneChat:
         self,
         to: str,
         bot_id: str,
-        elements: Optional[List[Dict[str, Any]]],
-        custom_notification: Optional[str] = None,
+        elements: List[Dict[str, Any]] | None,
+        custom_notification: str | None = None,
     ) -> Dict[str, Any]:
         """Send an image carousel composed of provided elements."""
         return self.image_carousel_sender.send_image_carousel(

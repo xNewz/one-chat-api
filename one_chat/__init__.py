@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Tuple
 
 from .one_chat import OneChat
 
@@ -24,9 +24,9 @@ __all__ = [
     "list_group_ids",
 ]
 
-ONE_CHAT_INSTANCE: Optional[OneChat] = None
-DEFAULT_TO: Optional[str] = None
-DEFAULT_BOT_ID: Optional[str] = None
+ONE_CHAT_INSTANCE: OneChat | None = None
+DEFAULT_TO: str | None = None
+DEFAULT_BOT_ID: str | None = None
 
 
 def _get_client() -> OneChat:
@@ -37,7 +37,7 @@ def _get_client() -> OneChat:
     return ONE_CHAT_INSTANCE
 
 
-def _resolve_target(to: Optional[str], bot_id: Optional[str]) -> Tuple[str, str]:
+def _resolve_target(to: str | None, bot_id: str | None) -> Tuple[str, str]:
     resolved_to = to or DEFAULT_TO
     resolved_bot_id = bot_id or DEFAULT_BOT_ID
     if not resolved_to or not resolved_bot_id:
@@ -48,7 +48,7 @@ def _resolve_target(to: Optional[str], bot_id: Optional[str]) -> Tuple[str, str]
     return resolved_to, resolved_bot_id
 
 
-def _resolve_bot_id(bot_id: Optional[str]) -> str:
+def _resolve_bot_id(bot_id: str | None) -> str:
     resolved_bot_id = bot_id or DEFAULT_BOT_ID
     if not resolved_bot_id:
         raise ValueError(
@@ -59,8 +59,8 @@ def _resolve_bot_id(bot_id: Optional[str]) -> str:
 
 def init(
     authorization_token: str,
-    to: Optional[str] = None,
-    bot_id: Optional[str] = None,
+    to: str | None = None,
+    bot_id: str | None = None,
 ) -> None:
     """Initialize a global OneChat instance and optional defaults.
 
@@ -74,10 +74,10 @@ def init(
 
 
 def send_message(
-    to: Optional[str] = None,
-    bot_id: Optional[str] = None,
-    message: Optional[str] = None,
-    custom_notification: Optional[str] = None,
+    to: str | None = None,
+    bot_id: str | None = None,
+    message: str | None = None,
+    custom_notification: str | None = None,
 ) -> Dict[str, Any]:
     """Send a text message using the initialized client.
 
@@ -89,10 +89,10 @@ def send_message(
 
 
 def send_template(
-    to: Optional[str] = None,
-    bot_id: Optional[str] = None,
-    template: Optional[List[Dict[str, Any]]] = None,
-    custom_notification: Optional[str] = None,
+    to: str | None = None,
+    bot_id: str | None = None,
+    template: List[Dict[str, Any]] | None = None,
+    custom_notification: str | None = None,
 ) -> Dict[str, Any]:
     """Send a template message via the global client."""
     client = _get_client()
@@ -101,10 +101,10 @@ def send_template(
 
 
 def send_file(
-    to: Optional[str] = None,
-    bot_id: Optional[str] = None,
-    file_path: Optional[str] = None,
-    custom_notification: Optional[str] = None,
+    to: str | None = None,
+    bot_id: str | None = None,
+    file_path: str | None = None,
+    custom_notification: str | None = None,
 ) -> Dict[str, Any]:
     """Upload and send a file via the global client."""
     client = _get_client()
@@ -113,10 +113,10 @@ def send_file(
 
 
 def send_webview(
-    to: Optional[str] = None,
-    bot_id: Optional[str] = None,
-    url: Optional[str] = None,
-    custom_notification: Optional[str] = None,
+    to: str | None = None,
+    bot_id: str | None = None,
+    url: str | None = None,
+    custom_notification: str | None = None,
 ) -> Dict[str, Any]:
     """Send a webview (URL) message via the global client."""
     client = _get_client()
@@ -125,9 +125,9 @@ def send_webview(
 
 
 def broadcast_message(
-    bot_id: Optional[str] = None,
-    to: Optional[Union[List[str], str]] = None,
-    message: Optional[str] = None,
+    bot_id: str | None = None,
+    to: List[str] | str | None = None,
+    message: str | None = None,
 ) -> Dict[str, Any]:
     """Broadcast a message to multiple recipients using the global client.
 
@@ -135,7 +135,7 @@ def broadcast_message(
     """
     client = _get_client()
 
-    resolved_to: Optional[List[str]]
+    resolved_to: List[str] | None
     if to is None:
         resolved_to = [DEFAULT_TO] if isinstance(DEFAULT_TO, str) and DEFAULT_TO else None
     elif isinstance(to, str):
@@ -155,12 +155,12 @@ def broadcast_message(
 
 
 def send_location(
-    to: Optional[str] = None,
-    bot_id: Optional[str] = None,
-    latitude: Optional[Union[str, float]] = None,
-    longitude: Optional[Union[str, float]] = None,
-    address: Optional[str] = None,
-    custom_notification: Optional[str] = None,
+    to: str | None = None,
+    bot_id: str | None = None,
+    latitude: str | float | None = None,
+    longitude: str | float | None = None,
+    address: str | None = None,
+    custom_notification: str | None = None,
 ) -> Dict[str, Any]:
     """Send a location payload via the global client."""
     client = _get_client()
@@ -171,10 +171,10 @@ def send_location(
 
 
 def send_sticker(
-    to: Optional[str] = None,
-    bot_id: Optional[str] = None,
-    sticker_id: Optional[str] = None,
-    custom_notification: Optional[str] = None,
+    to: str | None = None,
+    bot_id: str | None = None,
+    sticker_id: str | None = None,
+    custom_notification: str | None = None,
 ) -> Dict[str, Any]:
     """Send a sticker via the global client."""
     client = _get_client()
@@ -183,11 +183,11 @@ def send_sticker(
 
 
 def send_quickreply(
-    to: Optional[str] = None,
-    bot_id: Optional[str] = None,
-    message: Optional[str] = None,
-    quick_reply: Optional[List[Dict[str, Any]]] = None,
-    custom_notification: Optional[str] = None,
+    to: str | None = None,
+    bot_id: str | None = None,
+    message: str | None = None,
+    quick_reply: List[Dict[str, Any]] | None = None,
+    custom_notification: str | None = None,
 ) -> Dict[str, Any]:
     """Send a message with quick replies via the global client."""
     client = _get_client()
@@ -198,10 +198,10 @@ def send_quickreply(
 
 
 def send_image_carousel(
-    to: Optional[str] = None,
-    bot_id: Optional[str] = None,
-    elements: Optional[List[Dict[str, Any]]] = None,
-    custom_notification: Optional[str] = None,
+    to: str | None = None,
+    bot_id: str | None = None,
+    elements: List[Dict[str, Any]] | None = None,
+    custom_notification: str | None = None,
 ) -> Dict[str, Any]:
     """Send an image carousel via the global client."""
     client = _get_client()
@@ -209,31 +209,31 @@ def send_image_carousel(
     return client.send_image_carousel(resolved_to, resolved_bot_id, elements, custom_notification)
 
 
-def fetch_friends_and_groups(bot_id: Optional[str] = None) -> Dict[str, Any]:
+def fetch_friends_and_groups(bot_id: str | None = None) -> Dict[str, Any]:
     """Fetch friends and groups for the bot using the global client."""
     client = _get_client()
     return client.fetch_friends_and_groups(_resolve_bot_id(bot_id))
 
 
-def list_all_friends(bot_id: Optional[str] = None) -> List[Dict[str, Any]]:
+def list_all_friends(bot_id: str | None = None) -> List[Dict[str, Any]]:
     """Return full friend objects for the bot via the global client."""
     client = _get_client()
     return client.list_all_friends(_resolve_bot_id(bot_id))
 
 
-def list_friend_ids(bot_id: Optional[str] = None) -> List[str]:
+def list_friend_ids(bot_id: str | None = None) -> List[str]:
     """Return only friend One IDs for the bot via the global client."""
     client = _get_client()
     return client.list_friend_ids(_resolve_bot_id(bot_id))
 
 
-def list_all_groups(bot_id: Optional[str] = None) -> List[Dict[str, Any]]:
+def list_all_groups(bot_id: str | None = None) -> List[Dict[str, Any]]:
     """Return full group objects for the bot via the global client."""
     client = _get_client()
     return client.list_all_groups(_resolve_bot_id(bot_id))
 
 
-def list_group_ids(bot_id: Optional[str] = None) -> List[str]:
+def list_group_ids(bot_id: str | None = None) -> List[str]:
     """Return only group IDs for the bot via the global client."""
     client = _get_client()
     return client.list_group_ids(_resolve_bot_id(bot_id))
