@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "one-chat-api"
-version = "0.4.2"
-description = "Python client for OneChat API: messages, files, broadcasts, locations, stickers, templates, quick replies, and image carousel."
+dynamic = ["version"]
+description = "Unofficial Python client for OneChat API: messages, files, broadcasts, locations, stickers, templates, quick replies, and image carousel."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
@@ -20,14 +20,34 @@ classifiers = [
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "requests-mock",
+  "ruff",
+  "black",
+  "mypy",
+  "types-requests",
 ]
 
 [project.urls]
 Homepage = "https://github.com/xnewz/one-chat-api"
 Repository = "https://github.com/xnewz/one-chat-api"
 Issues = "https://github.com/xnewz/one-chat-api/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "one_chat.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["one_chat*"]
+
+[tool.setuptools.package-data]
+one_chat = ["py.typed"]
 
 [tool.black]
 line-length = 100
@@ -41,7 +61,7 @@ select = ["E", "F", "I", "UP", "B"]
 ignore = ["UP006", "UP035"]
 
 [tool.mypy]
-python_version = "3.9"
+python_version = "3.10"
 ignore_missing_imports = true
 warn_unused_ignores = true
 warn_redundant_casts = true

@@ -1,56 +1,33 @@
-from typing import Optional
+from typing import Any, Dict, List, Optional
 
-# one_chat/image_carousel_sender.py
 import requests
 
-DEFAULT_TIMEOUT = (5, 15)
+from ._base import BaseClient
 
 
-class ImageCarouselSender:
+class ImageCarouselSender(BaseClient):
     """Send image carousel messages."""
 
-    def __init__(self, authorization_token: str):
+    ENDPOINT = "https://chat-api.one.th/bot-message/api/v1/image-carousel"
+
+    def __init__(
+        self,
+        authorization_token: str,
+        session: Optional[requests.Session] = None,
+    ) -> None:
         """Initialize with Bearer token (with/without prefix)."""
-        if authorization_token.startswith("Bearer "):
-            authorization_token = authorization_token.replace("Bearer ", "", 1)
-        self.authorization_token = authorization_token
-        self.base_url = "https://chat-api.one.th/bot-message/api/v1/image-carousel"
-        self.headers = {
-            "Authorization": f"Bearer {authorization_token}",
-            "Content-Type": "application/json",
-        }
+        super().__init__(authorization_token, self.ENDPOINT, session=session)
 
     def send_image_carousel(
         self,
         to: str,
         bot_id: str,
-        elements: Optional[list],
+        elements: Optional[List[Dict[str, Any]]],
         custom_notification: Optional[str] = None,
-    ) -> dict:
+    ) -> Dict[str, Any]:
         """Send an image carousel defined by `elements` to the recipient."""
-        payload = {"to": to, "bot_id": bot_id, "elements": elements}
+        payload: Dict[str, Any] = {"to": to, "bot_id": bot_id, "elements": elements}
         if custom_notification:
             payload["custom_notification"] = custom_notification
 
-        try:
-            response = requests.post(
-                self.base_url, headers=self.headers, json=payload, timeout=DEFAULT_TIMEOUT
-            )
-
-            if response.status_code == 200:
-                return response.json()
-            else:
-                return self._handle_error(response)
-        except requests.exceptions.RequestException as e:
-            return {"status": "fail", "message": f"Request failed: {str(e)}"}
-
-    def _handle_error(self, response: requests.Response) -> dict:
-        """Normalize API error responses for consistency."""
-        try:
-            error_response = response.json()
-            return {
-                "status": error_response.get("status", "fail"),
-                "message": error_response.get("message", "Unknown error occurred."),
-            }
-        except ValueError:
-            return {"status": "fail", "message": "Invalid response from the server."}
+        return self._post_json(payload)

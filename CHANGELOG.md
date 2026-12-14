@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.0] - 2026-12-14
+### Added
+- Shared `BaseClient` HTTP abstraction with `requests.Session` connection pooling and optional `session` injection on `OneChat` and all senders
+- Explicit `__all__` exports in `one_chat` for clean wildcard imports
+- `[project.optional-dependencies]` (`dev`) in `pyproject.toml`
+- Python 3.13 support in classifiers and CI matrix
+- Expanded `SECURITY.md` and clear unofficial library disclaimer across `README.md`, `pyproject.toml`, and `SECURITY.md`
+
+### Changed
+- Consolidated packaging configuration into `pyproject.toml` with dynamic versioning (`one_chat.__version__`) and removed redundant `setup.py`
+- Global wrapper functions now raise `RuntimeError` instead of bare `Exception` when uninitialized
+- Complete return type annotations across `one_chat/__init__.py`, `one_chat/one_chat.py`, and all senders
+
+### Fixed
+- `README.md` quickstart/example `init()` parameter name (`authorization_token` instead of `authorization`) and Build Status badge (`test.yml`)
+- `send_file()` now catches `OSError` when opening files and sends `os.path.basename(file_path)` as the multipart filename
+- `send_location()` now accepts `float` or `str` coordinates and omits `custom_notification` when `None`
+- Safe JSON parsing for HTTP 200 responses with non-JSON bodies
+- `FriendAndGroupManager.list_friend_ids()` and `list_group_ids()` safely skip items missing ID keys
+
 ## [0.4.2] - 2025-09-19
 ### Changed
 - Added comprehensive docstrings/comments across all classes and functions in `one_chat` package
