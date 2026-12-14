@@ -14,7 +14,7 @@ This document outlines the guidelines for contributing to this project.
    git clone https://github.com/your-username/one-chat-api.git
    cd one-chat-api
    ```
-3. **Set up your environment**. Python 3.8 or higher is required. We recommend using a virtual environment.
+3. **Set up your environment**. Python 3.10 or higher is required. We recommend using a virtual environment.
 4. **Install dependencies**:
    ```bash
    python -m pip install --upgrade pip

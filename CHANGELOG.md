@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - Consolidated packaging configuration into `pyproject.toml` with dynamic versioning (`one_chat.__version__`) and removed redundant `setup.py`
+- Dropped EOL Python 3.8 and 3.9; now requires Python >= 3.10
 - Global wrapper functions now raise `RuntimeError` instead of bare `Exception` when uninitialized
 - Complete return type annotations across `one_chat/__init__.py`, `one_chat/one_chat.py`, and all senders
 
