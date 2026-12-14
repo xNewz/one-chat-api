@@ -2,16 +2,19 @@
 
 # OneChat Python Library
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/xnewz/one-chat-api/publish.yml?style=flat-square)](https://github.com/xnewz/one-chat-api/actions)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/xnewz/one-chat-api/test.yml?style=flat-square)](https://github.com/xnewz/one-chat-api/actions)
 [![PyPI - Version](https://img.shields.io/pypi/v/one-chat-api?style=flat-square)](https://pypi.org/project/one-chat-api/)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/one-chat-api?style=flat-square)](https://pypi.org/project/one-chat-api/)
 [![PyPI - Downloads](https://static.pepy.tech/personalized-badge/one-chat-api?period=total&units=INTERNATIONAL_SYSTEM&left_color=GRAY&right_color=GREEN&left_text=downloads)](https://pepy.tech/project/one-chat-api)
 [![GitHub License](https://img.shields.io/github/license/xnewz/one-chat-api?style=flat-square)](https://github.com/xnewz/one-chat-api/blob/main/LICENSE)
 [![GitHub Repo stars](https://img.shields.io/github/stars/xnewz/one-chat-api?style=social)](https://github.com/xnewz/one-chat-api)
 
-**A robust, elegant, and fully typed Python client for integrating with the OneChat API.**
+**A robust, elegant, and fully typed unofficial Python client for integrating with the OneChat API.**
 
 </div>
+
+> [!IMPORTANT]
+> **Disclaimer:** This is an **unofficial**, community-maintained library. It is **not** affiliated with, endorsed by, or officially supported by OneChat or Internet Thailand Public Company Limited (INET).
 
 ---
 
@@ -49,9 +52,9 @@ Before calling any API endpoints, initialize the library with your credentials.
 from one_chat import init
 
 init(
-    authorization="YOUR_AUTHORIZATION_TOKEN", # Replace with your Bearer token
-    to="DEFAULT_RECIPIENT_ID",                # Default user or group ID
-    bot_id="YOUR_BOT_ID"                      # Your registered Bot ID
+    authorization_token="YOUR_AUTHORIZATION_TOKEN", # Replace with your Bearer token
+    to="DEFAULT_RECIPIENT_ID",                      # Default user or group ID
+    bot_id="YOUR_BOT_ID"                            # Your registered Bot ID
 )
 ```
 
@@ -235,7 +238,7 @@ from one_chat import init, send_message, send_location
 def main():
     # Initialize the client
     init(
-        authorization="YOUR_AUTHORIZATION_TOKEN",
+        authorization_token="YOUR_AUTHORIZATION_TOKEN",
         to="DEFAULT_RECIPIENT_ID",
         bot_id="YOUR_BOT_ID"
     )

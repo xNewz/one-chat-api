@@ -31,11 +31,27 @@ def test_send_template_success(requests_mock):
 def test_send_file_success(tmp_path, requests_mock):
     ms = MessageSender("dummy")
     expected = {"status": "success"}
-    requests_mock.post(ms.base_url, json=expected, status_code=200)
+    req = requests_mock.post(ms.base_url, json=expected, status_code=200)
     f = tmp_path / "x.txt"
     f.write_text("hi")
     resp = ms.send_file("U1", "B1", str(f))
     assert resp == expected
+    assert b'filename="x.txt"' in req.last_request.body
+
+
+def test_send_file_not_found():
+    ms = MessageSender("dummy")
+    resp = ms.send_file("U1", "B1", "/nonexistent/path/missing.txt")
+    assert resp["status"] == "fail"
+    assert "Failed to open file" in resp["message"]
+
+
+def test_send_message_invalid_json_200(requests_mock):
+    ms = MessageSender("dummy")
+    requests_mock.post(ms.base_url, text="<html>error</html>", status_code=200)
+    resp = ms.send_message("U1", "B1", "hello")
+    assert resp["status"] == "fail"
+    assert "Invalid response" in resp["message"]
 
 
 def test_send_webview_requires_protocol():

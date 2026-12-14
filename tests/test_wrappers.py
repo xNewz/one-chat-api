@@ -1,4 +1,20 @@
+import pytest
+
+import one_chat
 from one_chat import broadcast_message, init, send_message
+
+
+def test_wrapper_uninitialized_raises_runtime_error():
+    one_chat.ONE_CHAT_INSTANCE = None
+    with pytest.raises(RuntimeError):
+        send_message(message="hi")
+
+
+def test_public_all_excludes_internal_globals():
+    assert "ONE_CHAT_INSTANCE" not in one_chat.__all__
+    assert "DEFAULT_TO" not in one_chat.__all__
+    assert "DEFAULT_BOT_ID" not in one_chat.__all__
+    assert "send_message" in one_chat.__all__
 
 
 def test_wrapper_send_message_success(requests_mock):

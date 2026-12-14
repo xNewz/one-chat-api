@@ -1,64 +1,43 @@
-from typing import Optional
+from typing import Any, Dict
 
 import requests
 
-DEFAULT_TIMEOUT = (5, 15)
+from ._base import BaseClient
 
 
-class LocationSender:
+class LocationSender(BaseClient):
     """Send location payloads via the message API."""
 
-    def __init__(self, authorization_token: str):
+    ENDPOINT = "https://chat-api.one.th/message/api/v1/push_message"
+
+    def __init__(
+        self,
+        authorization_token: str,
+        session: requests.Session | None = None,
+    ) -> None:
         """Initialize with Bearer token (with/without prefix)."""
-        if authorization_token.startswith("Bearer "):
-            authorization_token = authorization_token.replace("Bearer ", "", 1)
-        self.authorization_token = authorization_token
-        self.url = "https://chat-api.one.th/message/api/v1/push_message"
+        super().__init__(authorization_token, self.ENDPOINT, session=session)
+        self.url = self.base_url
 
     def send_location(
         self,
         to: str,
         bot_id: str,
-        latitude: Optional[str],
-        longitude: Optional[str],
-        address: Optional[str],
-        custom_notification: Optional[str] = None,
-    ) -> dict:
+        latitude: str | float | None,
+        longitude: str | float | None,
+        address: str | None,
+        custom_notification: str | None = None,
+    ) -> Dict[str, Any]:
         """Send a location with latitude/longitude and optional address."""
-        headers = {
-            "Authorization": f"Bearer {self.authorization_token}",
-            "Content-Type": "application/json",
-        }
-
-        payload = {
+        payload: Dict[str, Any] = {
             "to": to,
             "bot_id": bot_id,
             "type": "location",
             "latitude": latitude,
             "longitude": longitude,
             "address": address,
-            "custom_notification": custom_notification,
         }
+        if custom_notification:
+            payload["custom_notification"] = custom_notification
 
-        try:
-            response = requests.post(
-                self.url, headers=headers, json=payload, timeout=DEFAULT_TIMEOUT
-            )
-
-            if response.status_code == 200:
-                return response.json()
-            else:
-                return self._handle_error(response)
-        except requests.exceptions.RequestException as e:
-            return {"status": "fail", "message": f"Request failed: {str(e)}"}
-
-    def _handle_error(self, response: requests.Response) -> dict:
-        """Normalize error responses to a consistent format."""
-        try:
-            error_response = response.json()
-            return {
-                "status": error_response.get("status", "fail"),
-                "message": error_response.get("message", "Unknown error occurred."),
-            }
-        except ValueError:
-            return {"status": "fail", "message": "Invalid response from the server."}
+        return self._post_json(payload, url=self.url)

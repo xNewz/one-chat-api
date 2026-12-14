@@ -33,3 +33,15 @@ def test_fetch_error_handling(requests_mock):
     requests_mock.post(fm.base_url, json=error, status_code=400)
     resp = fm.fetch_friends_and_groups("B1")
     assert resp["status"] == "fail"
+
+
+def test_list_ids_skips_missing_keys(requests_mock):
+    fm = FriendAndGroupManager("dummy")
+    payload = {
+        "status": "success",
+        "list_friend": [{"one_id": "U1"}, {"name": "no-id"}],
+        "list_group": [{"group_id": "G1"}, {"name": "no-id"}],
+    }
+    requests_mock.post(fm.base_url, json=payload, status_code=200)
+    assert fm.list_friend_ids("B1") == ["U1"]
+    assert fm.list_group_ids("B1") == ["G1"]

@@ -1,87 +1,56 @@
 from typing import Any, Dict, List
 
-# one_chat/friend_and_group_manager.py
 import requests
 
-DEFAULT_TIMEOUT = (5, 15)
+from ._base import BaseClient
 
 
-class FriendAndGroupManager:
+class FriendAndGroupManager(BaseClient):
     """Fetch and extract friend/group information for a bot."""
 
-    def __init__(self, authorization_token: str):
+    ENDPOINT = "https://chat-api.one.th/manage/api/v1/getlistroom"
+
+    def __init__(
+        self,
+        authorization_token: str,
+        session: requests.Session | None = None,
+    ) -> None:
         """Initialize with Bearer token (with/without prefix)."""
-        if authorization_token.startswith("Bearer "):
-            authorization_token = authorization_token.replace("Bearer ", "", 1)
-        self.authorization_token = authorization_token
-        self.base_url = "https://chat-api.one.th/manage/api/v1/getlistroom"
-        self.headers = {
-            "Authorization": f"Bearer {self.authorization_token}",
-            "Content-Type": "application/json",
-        }
+        super().__init__(authorization_token, self.ENDPOINT, session=session)
 
     def fetch_friends_and_groups(self, bot_id: str) -> Dict[str, Any]:
         """Call the API to fetch friends and groups for the given `bot_id`."""
-        payload = {"bot_id": bot_id}
-        try:
-            response = requests.post(
-                self.base_url, headers=self.headers, json=payload, timeout=DEFAULT_TIMEOUT
-            )
-
-            if response.status_code == 200:
-                return response.json()
-            else:
-                return self._handle_error(response)
-        except requests.exceptions.RequestException as e:
-            return {"status": "fail", "message": f"Request failed: {str(e)}"}
+        payload: Dict[str, Any] = {"bot_id": bot_id}
+        return self._post_json(payload)
 
     def list_all_friends(self, bot_id: str) -> List[Dict[str, Any]]:
-        """Return friend objects under the "list_friend" key, or an empty list."""
-        try:
-            response = self.fetch_friends_and_groups(bot_id)
-            if response.get("status") == "success":
-                return response.get("list_friend", [])
-            return []
-        except requests.exceptions.RequestException:
-            return []
+        """Return friend objects under the 'list_friend' key, or an empty list."""
+        response = self.fetch_friends_and_groups(bot_id)
+        if response.get("status") == "success":
+            friends = response.get("list_friend", [])
+            return friends if isinstance(friends, list) else []
+        return []
 
     def list_friend_ids(self, bot_id: str) -> List[str]:
         """Return only One IDs for all friends, or an empty list."""
-        try:
-            response = self.fetch_friends_and_groups(bot_id)
-            if response.get("status") == "success":
-                return [friend["one_id"] for friend in response.get("list_friend", [])]
-            return []
-        except requests.exceptions.RequestException:
-            return []
+        return [
+            friend["one_id"]
+            for friend in self.list_all_friends(bot_id)
+            if isinstance(friend, dict) and "one_id" in friend
+        ]
 
     def list_all_groups(self, bot_id: str) -> List[Dict[str, Any]]:
-        """Return group objects under the "list_group" key, or an empty list."""
-        try:
-            response = self.fetch_friends_and_groups(bot_id)
-            if response.get("status") == "success":
-                return response.get("list_group", [])
-            return []
-        except requests.exceptions.RequestException:
-            return []
+        """Return group objects under the 'list_group' key, or an empty list."""
+        response = self.fetch_friends_and_groups(bot_id)
+        if response.get("status") == "success":
+            groups = response.get("list_group", [])
+            return groups if isinstance(groups, list) else []
+        return []
 
     def list_group_ids(self, bot_id: str) -> List[str]:
         """Return only group IDs for all groups, or an empty list."""
-        try:
-            response = self.fetch_friends_and_groups(bot_id)
-            if response.get("status") == "success":
-                return [group["group_id"] for group in response.get("list_group", [])]
-            return []
-        except requests.exceptions.RequestException:
-            return []
-
-    def _handle_error(self, response: requests.Response) -> dict:
-        """Normalize API error responses to a consistent structure."""
-        try:
-            error_response = response.json()
-            return {
-                "status": error_response.get("status", "fail"),
-                "message": error_response.get("message", "Unknown error occurred."),
-            }
-        except ValueError:
-            return {"status": "fail", "message": "Invalid response from the server."}
+        return [
+            group["group_id"]
+            for group in self.list_all_groups(bot_id)
+            if isinstance(group, dict) and "group_id" in group
+        ]
